@@ -1,5 +1,8 @@
 /**
- * stay-open v1.0.0 — 2026-12-11 — MIT — ColonelRVH (built by Aigis)
+ * thinkingblock-stay-open v1.0.1 — 2026-12-16 — MIT — ColonelRVH (built by Aigis)
+ * v1.0.1: renamed from stay-open (the Colonel's naming — "stay-open" named nothing);
+ *   id/name/ledger namespace move with it, so previously auto-opened blocks open
+ *   once more after the rename, then hand off exactly as before.
  *
  * What: keeps the transcript's thinking blocks and the settled-turn "Worked for"
  * fold OPEN, as it was read live. One auto-open per block, remembered — every
@@ -23,7 +26,7 @@
  *   - Unknown key + closed toggle  -> click the toggle button once, log 'opened'
  *     to the plugin ledger. Known key -> hands off forever (what the app shows
  *     after that is the reader's own toggle state, which the app persists).
- *   - Ledger persists via ctx.storage (hermes.plugin.stay-open.*), debounced.
+ *   - Ledger persists via ctx.storage (hermes.plugin.thinkingblock-stay-open.*), debounced.
  *
  * Known bounds (app-owned, documented not fixed): the app caps its own per-response
  * fold-open memory at 240 entries (tool-view MAX_DISCLOSURE_STATES) — beyond that
@@ -34,12 +37,12 @@
  * Proof of life: the banner below prints to the renderer console on register.
  */
 
-const VERSION = '1.0.0'
+const VERSION = '1.0.1'
 const LEDGER_KEY = 'ledger.v1'
 const LEDGER_MAX = 10000 // house rule: light; trim oldest insertions past this
 const SWEEP_BATCH = 12 // toggles per rAF sweep — no jank on mass-mount
 const SAVE_DEBOUNCE_MS = 500
-const ARM_FLAG = '__stayOpenArmed' // survives hot-reload; guards double observers
+const ARM_FLAG = '__thinkingBlockStayOpenArmed' // survives hot-reload; guards double observers
 
 const WATCH = [
   ['aui_turn-work-summary', 'f'],
@@ -50,12 +53,12 @@ const TOGGLE = '[data-slot="disclosure-row-toggle"]'
 const GROUP = '[data-slot="aui_response-group"]'
 
 function log(msg) {
-  console.log('[stay-open] ' + msg)
+  console.log('[thinkingblock-stay-open] ' + msg)
 }
 
 export default {
-  id: 'stay-open', // must match the folder name
-  name: 'Stay Open',
+  id: 'thinkingblock-stay-open', // must match the folder name
+  name: 'ThinkingBlock Stay Open',
   description: 'Keeps thinking blocks and the settled-turn fold open; your toggles win after the one auto-open.',
   register(ctx) {
     if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') {
