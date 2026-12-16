@@ -1,15 +1,23 @@
+<div align="center">
+
 # Hermes Desktop Mini QoL Plugins
 
-**Name:** `hermes-desktop-mini-qol-plugins` · **Date:** 2026-12-16 · **License:** MIT
+Small, safe quality-of-life plugins for [Hermes Desktop](https://hermes-agent.nousresearch.com).
 
-Small, safe quality-of-life plugins for [Hermes Desktop](https://hermes-agent.nousresearch.com). Each plugin is a single `plugin.js` — no build step, nothing to configure beyond a tunable constant — and each one is reversible: toggle it in **Settings → Plugins** or delete its folder.
+![License: MIT](https://img.shields.io/badge/license-MIT-blue) ![Hermes Desktop](https://img.shields.io/badge/Hermes%20Desktop-plugin-lightgrey)
+
+**4 plugins** · **MIT** · updated 2026-12-16
+
+</div>
+
+Each plugin is a single `plugin.js` — no build step, nothing to configure beyond a tunable constant — and each one is reversible: toggle it in <kbd>Settings</kbd> → <kbd>Plugins</kbd> or delete its folder.
 
 ## Installation
 
 1. Copy a plugin's folder (the folder name must equal the plugin id) into your Hermes plugins directory:
    - Windows: `%LOCALAPPDATA%\hermes\desktop-plugins\`
    - Linux/macOS: `~/.hermes/desktop-plugins/`
-2. The plugin root self-watches — the row appears in **Settings → Plugins** within a few seconds; no restart needed.
+2. The plugin root self-watches — the row appears in <kbd>Settings</kbd> → <kbd>Plugins</kbd> within a few seconds; no restart needed. One exception: `stay-open` arms on a full app restart the first time; once loaded, saves hot-reload like the rest.
 3. Toggle the plugin there; delete the folder to revert completely.
 
 ## Plugins
@@ -22,13 +30,13 @@ Boosts the completion chime's loudness. The app synthesizes the chime with a fix
 
 Lifts the hardcoded 960px cap on chat widget frames (`::preview` widgets) so a widget spans the full chat column. A single `!important` stylesheet rule; the height band is untouched. Set `WANTED` to a smaller value (e.g. `'80%'`) if full width is too much.
 
-### mono-ui-font
+### composer-proofreader
 
-Renders chat and chrome in a monospace font without changing colors. Defaults to IBM Plex Mono prepended to the theme's mono stack; set `CHOSEN_FONT = ''` to mirror the theme's mono stack as-is. The font must be installed on your system — IBM Plex Mono, Intel One Mono and JetBrains Mono are known-good picks.
+Spelling and grammar marks in the composer input — live while you type and on everything you paste, on every line, focused or not. Two spelling layers: Chromium's native engine stays armed as the suggestion and dictionary engine; the plugin's own layer marks every out-of-corpus word immediately (a light stemmer plus curated house vocabulary keep precision over recall — single letters and capitalized names are never flagged). Grammar is a 22-rule local engine tuned for common ESL slips: zero network, nothing leaves the machine. Right-click a flagged word for single-word and phrase fixes, plus local fuzzy spelling suggestions (Damerau-Levenshtein ≤ 2, frequency-ranked). The wordlist is embedded — [dwyl/english-words](https://github.com/dwyl/english-words) (MIT) and the first20hours top-10,000 English — which is why `plugin.js` runs ~4 MB.
 
-### thread-scroll-rescue
+### stay-open
 
-Keeps the chat thread following the conversation while the agent is running — including in background and hidden windows, where the app's own follow leg freezes. At the turn's end it lands the latest response: bottom landing by default (the latest response fully visible); flip `PIN_PROMPT_TO_TOP` in `plugin.js` to pin the prompt to the viewport top instead. Field-tested across app builds; uses the documented plugin SDK.
+Keeps the transcript's thinking blocks and the settled-turn "Worked for" fold open as you read them: one auto-open per block through the app's own toggles — every toggle after that is your own call, and the app persists it. Pure DOM, zero imports; it clicks the app's own disclosure toggles, which go through the app's own stores, so no state is invented. Known bound: the app caps its per-response fold-open memory at 240 entries — beyond that, old turns re-fold and the plugin does not fight back.
 
 ## License
 
